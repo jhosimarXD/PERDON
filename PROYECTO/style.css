@@ -1,0 +1,168 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0eb, #ffc4d6, #fff0f5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    color: #b83265;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    animation: aparecer 2s ease;
+}
+
+.mensaje {
+    color: #9e315b;
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 15px;
+    animation: aparecer 3s ease;
+}
+
+.jardin {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 25px;
+    height: 280px;
+    margin-top: 20px;
+}
+
+.tulipan {
+    position: relative;
+    width: 65px;
+    height: 210px;
+    animation: mover 3s infinite ease-in-out;
+    transform-origin: bottom;
+}
+
+.tallo {
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+    width: 7px;
+    height: 155px;
+    background: linear-gradient(to right, #378b48, #70c66a);
+    border-radius: 10px;
+}
+
+.hoja {
+    position: absolute;
+    width: 35px;
+    height: 65px;
+    background: #55aa61;
+    border-radius: 100% 0 100% 0;
+    bottom: 45px;
+    left: 32px;
+    transform: rotate(-25deg);
+}
+
+.hoja.otra {
+    left: -5px;
+    bottom: 75px;
+    transform: rotate(70deg);
+}
+
+.flor {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 55px;
+    height: 65px;
+    background: #ff5b91;
+    border-radius: 50% 50% 35% 35%;
+    clip-path: polygon(0 100%, 5% 25%, 25% 45%, 50% 0, 75% 45%, 95% 25%, 100% 100%);
+    z-index: 2;
+}
+
+.tulipan:nth-child(2) .flor {
+    background: #ff8db5;
+}
+
+.tulipan:nth-child(3) .flor {
+    background: #c77dff;
+}
+
+.tulipan:nth-child(4) .flor {
+    background: #ff477e;
+}
+
+.tulipan:nth-child(5) .flor {
+    background: #ffb0c9;
+}
+
+.tulipan:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.tulipan:nth-child(3) {
+    animation-delay: .8s;
+}
+
+.tulipan:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+.tulipan:nth-child(5) {
+    animation-delay: 1.6s;
+}
+
+@keyframes mover {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.corazon {
+    position: absolute;
+    color: #ff4f87;
+    font-size: 20px;
+    animation: flotar 5s infinite ease-in;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.firma {
+    color: #b83265;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-style: italic;
+}
